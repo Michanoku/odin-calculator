@@ -53,9 +53,15 @@ body {
     width: 550px;
 }
 
-#button-container {
+#center-container {
     display: flex;
     justify-content: center;
+}
+
+#button-container {
+    width: 480px;
+    display: flex;
+    justify-content: end;
     flex-wrap: wrap;
 }
 
