@@ -4,6 +4,7 @@ const numbers = document.querySelectorAll('button[name="number"]');
 const operators = document.querySelectorAll('button[name="operator"]');
 const period = document.querySelector('#period');
 const clear = document.querySelector('#clear');
+const display = document.querySelector('#display');
 
 let currentNumber = 0;
 let displayNumber = "";
@@ -17,9 +18,11 @@ function operate() {
 }
 
 function typeNumber(number) {
+    // If the last input was an operator, reset the display number first
     if (wasOperator) {
         displayNumber = "";
     }
+    // Add the string of the new number to the display number and update
     displayNumber += number;
     updateDisplay()
 }
@@ -31,7 +34,7 @@ function typeNumber(number) {
 // When to update currentNumber: On press of operator
 
 function updateDisplay() {
-    
+    display.textContent = displayNumber;
     // This function needs to show the correct numbers etc to the display 
     // What this function needs to do:
     // When a user enters a number: 
@@ -56,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     numbers.forEach(number => {
         number.addEventListener('click', () =>{
-            console.log(number.dataset.number);
+            typeNumber(number.dataset.number);
         });
     });
     operators.forEach(operator => {
