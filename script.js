@@ -6,15 +6,16 @@ const period = document.querySelector('#period');
 const clear = document.querySelector('#clear');
 const display = document.querySelector('#display');
 const back = document.querySelector('#back');
-const period = document.querySelector('#period');
 
 let currentNumber = undefined;
 let secondNumber = undefined;
 let currentOperator = '';
 let displayNumber = '';
 let wasOperator = false;
+let addPeriod = false;
 let hasPeriod = false;
 
+// Operator functions
 const add = function(a, b) {
 	return a + b;
 };
@@ -31,6 +32,18 @@ const divide = function(a, b) {
     return a / b;
 };
 
+// Functions to enable or disable the period
+function enable(button) {
+    button.disabled = false;
+    button.classList.remove('greyed');
+}
+
+function disable(button) {
+    button.disabled = true;
+    button.classList.add('greyed');
+}
+
+// The function that operates the calculation
 function operate(operator) {
     // If the previous button was also an operator, store the new one and keep going
     if (wasOperator) {
@@ -73,8 +86,10 @@ function operate(operator) {
                     result = subtract(currentNumber, secondNumber);
                     break;
             }
+            // Set the current number to the result and update the display
             currentNumber = result;
             updateDisplay(currentNumber);
+            // If the user pressed equals, reset the operator, otherwise set the new one
             if (operator !== '=') {
                 currentOperator = operator;
             } else {
@@ -90,6 +105,18 @@ function typeNumber(number) {
     if (wasOperator) {
         displayNumber = '';
         wasOperator = false;
+        // If the period button was used, enable it again
+        if (hasPeriod === true) {
+            hasPeriod = false;
+            enable(period);
+        }
+    }
+    // If the user wants to add a period, do it now
+    if (addPeriod === true) {
+        displayNumber += '.';
+        addPeriod = false;
+        hasPeriod = true;
+        disable(period);
     }
     // Add the string of the new number to the display number and update
     displayNumber += number;
@@ -106,6 +133,12 @@ function backspace() {
     if (displayNumber !== '') {
         // Slice off the last number 
         displayNumber = displayNumber.slice(0, -1);
+        // If we now have a period at the end, remove it
+        if (displayNumber[len(displayNumber) - 1] === '.') {
+            displayNumber = displayNumber.slice(0, -1);
+            hasPeriod = false;
+            enable(period);
+        }
         // If the display number is now empty, show a space, otherwise updateDisplay
         displayNumber !== '' ? updateDisplay(Number(displayNumber)) : display.textContent = '\u00A0';
     }
@@ -132,16 +165,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
     period.addEventListener('click', () =>{
-        console.log('.');
+        addPeriod = true;
     });
     back.addEventListener('click', () => {
         backspace();
     })
+    // If the user presses clear, everything needs to be reset
     clear.addEventListener('click', () =>{
         currentNumber = undefined;
+        secondNumber = undefined;
         displayNumber = '';
         currentOperator = '';
         wasOperator = false;
+        addPeriod = false;
+        hasPeriod = false;
         display.textContent = '\u00A0';
     });
 });

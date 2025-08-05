@@ -20,6 +20,10 @@ body {
     transition: 0.1s;
 }
 
+.greyed {
+    opacity: 50%;
+}
+
 .operator {
     background-color: #20FC8F;
 }
