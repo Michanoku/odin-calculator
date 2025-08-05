@@ -72,6 +72,10 @@ document.addEventListener('DOMContentLoaded', () => {
         console.log('.');
     });
     clear.addEventListener('click', () =>{
-        console.log('CLEAR');
+        currentNumber = 0;
+        displayNumber = "0";
+        currentOperator = "";
+        wasOperator = false;
+        updateDisplay(0);
     });
 });
