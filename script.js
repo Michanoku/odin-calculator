@@ -7,6 +7,7 @@ const clear = document.querySelector('#clear');
 const display = document.querySelector('#display');
 const back = document.querySelector('#back');
 
+// Set initial variables
 let currentNumber = undefined;
 let secondNumber = undefined;
 let currentOperator = '';
@@ -14,6 +15,12 @@ let displayNumber = '';
 let wasOperator = false;
 let addPeriod = false;
 let hasPeriod = false;
+
+// Set valid keys for keyboard operations
+const numberKeys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'];
+const operatorKeys = ['+', '-', '/', '*'];
+
+
 
 // Operator functions
 const add = function(a, b) {
@@ -62,7 +69,7 @@ function operate(operator) {
     // The previous action was not an operator and the currentNumber is defined
     } else {
         // If division and display number is 0, scold
-        if (currentOperator === '÷' && displayNumber === '0') {
+        if (currentOperator === '/' && displayNumber === '0') {
             display.textContent = 'Calling the cops.';
             currentNumber = undefined;
             currentOperator = '';
@@ -73,10 +80,10 @@ function operate(operator) {
             // Get the second number from the display number
             secondNumber = Number(displayNumber);
             switch(currentOperator) {
-                case '÷':
+                case '/':
                     result = divide(currentNumber, secondNumber);
                     break;
-                case '×':
+                case '*':
                     result = multiply(currentNumber, secondNumber);
                     break;
                 case '+':
@@ -144,6 +151,17 @@ function backspace() {
     }
 }
 
+function clearInput() {
+    currentNumber = undefined;
+    secondNumber = undefined;
+    displayNumber = '';
+    currentOperator = '';
+    wasOperator = false;
+    addPeriod = false;
+    hasPeriod = false;
+    display.textContent = '\u00A0';
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     // All buttons get an event listener to have some click transition
     buttons.forEach(button => {
@@ -165,20 +183,31 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
     period.addEventListener('click', () =>{
-        addPeriod = true;
+        if (hasPeriod === false) {
+            addPeriod = true;
+        }
     });
     back.addEventListener('click', () => {
         backspace();
     })
     // If the user presses clear, everything needs to be reset
     clear.addEventListener('click', () =>{
-        currentNumber = undefined;
-        secondNumber = undefined;
-        displayNumber = '';
-        currentOperator = '';
-        wasOperator = false;
-        addPeriod = false;
-        hasPeriod = false;
-        display.textContent = '\u00A0';
+        clearInput();
+    });
+    // Add keyboard support: 
+    document.addEventListener('keydown', (event) => {
+        if (numberKeys.includes(event.key)) {
+            typeNumber(event.key);
+        } else if (operatorKeys.includes(event.key)) {
+            operate(event.key);
+        } else if (event.key === '.') {
+            addPeriod = true;
+        } else if (event.key === 'Backspace') {
+            backspace();
+        } else if (event.key === 'Delete') {
+            clearInput();
+        } else if (event.key === 'Enter') {
+            operate('=');
+        }
     });
 });
