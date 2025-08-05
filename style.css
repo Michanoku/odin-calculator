@@ -3,25 +3,34 @@
 */
 
 .keys { 
-
+    width: 100px;
+    height: 100px;
+    border: 3px solid #2D2D2A;
+    border-radius: 15px;
+    color: #2D2D2A;
 }
 
 .operator {
-
+    background-color: #20FC8F;
 }
 
 .number {
+    background-color: #D1D5DE;
+}
 
+.clicked {
+    scale: 0.95;
 }
 
 #calculator {
-
+    background-color: #3F5E5A;
 }
 
 #container {
-    
+
 }
 
 #display {
-
+    color: #20FC8F;
+    background-color: #353831;
 }
