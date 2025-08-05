@@ -24,7 +24,7 @@ function typeNumber(number) {
     }
     // Add the string of the new number to the display number and update
     displayNumber += number;
-    updateDisplay()
+    updateDisplay(parseInt(displayNumber))
 }
 
 // When typing a number: 
@@ -33,8 +33,9 @@ function typeNumber(number) {
 
 // When to update currentNumber: On press of operator
 
-function updateDisplay() {
-    display.textContent = displayNumber;
+function updateDisplay(number) {
+    //https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toLocaleString
+    display.textContent = number.toLocaleString();
     // This function needs to show the correct numbers etc to the display 
     // What this function needs to do:
     // When a user enters a number: 
