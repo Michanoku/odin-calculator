@@ -1,10 +1,35 @@
+// Save nodes for buttons to use
 const buttons = document.querySelectorAll('button');
 const numbers = document.querySelectorAll('button[name="number"]');
 const operators = document.querySelectorAll('button[name="operator"]');
 const period = document.querySelector('#period');
 const clear = document.querySelector('#clear');
 
+let currentNumber = 0;
+let secondNumber = 0;
+let currentOperator = "";
+
+function operate() {
+    // If the user sends an operator:
+    // If there is no first number, store first number
+    // Else store second number
+}
+
+function updateDisplay() {
+    // This function needs to show the correct numbers etc to the display 
+    // What this function needs to do:
+    // When a user enters a number: 
+        // If the display is clear, or the user has just used an operator, just show the number
+        // Else, add the number to the already displayed number
+        // Add comma after every third number
+    // When the user enters an operator:
+        // If the user is entering a second number (i.e. another number had been entered before, followed by an operator, perform that calculation first and show the result)   
+
+    // 
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    // All buttons get an event listener to have some click transition
     buttons.forEach(button => {
         button.addEventListener('click', () => {
             button.classList.add("clicked");
