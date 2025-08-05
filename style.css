@@ -1,13 +1,10 @@
-/* Colors: Display background: #353831, display numbers: #20FC8F, Calculator backgorund: #3F5E5A, operator button background: #20FC8F, operator button font color #2D2D2A, 
-    number button background: #D1D5DE, number button font color #2D2D2A
-*/
-
-.keys { 
+.key { 
     width: 100px;
     height: 100px;
     border: 3px solid #2D2D2A;
     border-radius: 15px;
     color: #2D2D2A;
+    margin: 10px;
 }
 
 .operator {
@@ -23,11 +20,15 @@
 }
 
 #calculator {
+    display: flex;
+    flex-wrap: wrap;
     background-color: #3F5E5A;
+    border: 5px solid #2D2D2A;
+    width: 550px;
 }
 
 #container {
-
+    text-align: center;
 }
 
 #display {
