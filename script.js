@@ -5,45 +5,91 @@ const operators = document.querySelectorAll('button[name="operator"]');
 const period = document.querySelector('#period');
 const clear = document.querySelector('#clear');
 const display = document.querySelector('#display');
+const back = document.querySelector('#back');
 
-let currentNumber = 0;
-let displayNumber = '';
+let currentNumber = undefined;
+let secondNumber = undefined;
 let currentOperator = '';
+
+let displayNumber = '';
 let wasOperator = false;
 
+const add = function(a, b) {
+	return a + b;
+};
+
+const subtract = function(a, b) {
+    return a - b;
+};
+
+const multiply = function(a, b) {
+    return a * b;
+};
+
+const divide = function(a, b) {
+    return a / b;
+};
+
+
+// IF WE PRESS AN OPERATOR WHAT NEEDS TO HAPPEN:
+// IF There is no current number, save the number and the operator, otherwise do nothing.
+// IF there is a current number, perform the previous calculation and save the new operator
+// WHEN to NOT allow operator operations: When there is no first number / when the previous button was also an operator
+
 function operate(operator) {
-    if (currentOperator !== '') {
+    // If the previous button was also an operator, store the new one and keep going
+    if (wasOperator) {
+        // Ignore this if the user pressed equal
+        if (operator !== '=') {
+            currentOperator = operator;
+        }
+    // If no currentNumber is set yet, set it to the display number and save the operator
+    } else if (currentNumber === undefined) {
+        // Don't do this if the user has not entered ANY numbers
+        if (displayNumber !== '') {
+            currentNumber = parseInt(displayNumber);
+            currentOperator = operator;
+            wasOperator = true;
+        }
+    // The previous action was not an operator and the currentNumber is defined
+    } else {
         // If division and display number is 0, scold
         if (currentOperator === '÷' && displayNumber === '0') {
-            display.textContent = 'I\'m calling the cops.';
-            currentNumber = 0;
+            display.textContent = 'Calling the cops.';
+            currentNumber = undefined;
             currentOperator = '';
             wasOperator = true;
         } else {
+            // Initialize result
+            let result;
+            // Get the second number from the display number
+            secondNumber = parseInt(displayNumber);
             switch(currentOperator) {
                 case '÷':
+                    result = divide(currentNumber, secondNumber);
                     break;
                 case '×':
+                    result = multiply(currentNumber, secondNumber);
                     break;
                 case '+':
+                    result = add(currentNumber, secondNumber);
                     break;
                 case '-':
+                    result = subtract(currentNumber, secondNumber);
                     break;
-            } 
+            }
+            currentNumber = result;
+            updateDisplay(currentNumber);
             if (operator !== '=') {
                 currentOperator = operator;
+            } else {
+                currentOperator = '';
             }
+            wasOperator = true;
         }
-    } else {
-        // Save current number
-        currentNumber = parseInt(displayNumber);
-        currentOperator = operator;
-        wasOperator = true;
     }
-    // If the user sends an operator:
-    // If there is no first number, store first number
-    // else perform operation 
 }
+
 
 function typeNumber(number) {
     // If the last input was an operator, reset the display number first
@@ -94,17 +140,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     operators.forEach(operator => {
         operator.addEventListener('click', () =>{
-            console.log(operator.dataset.operator);
+            operate(operator.dataset.operator);
         });
     });
     period.addEventListener('click', () =>{
         console.log('.');
     });
     clear.addEventListener('click', () =>{
-        currentNumber = 0;
-        displayNumber = '0';
+        currentNumber = undefined;
+        displayNumber = '';
         currentOperator = '';
         wasOperator = false;
-        updateDisplay(0);
+        display.textContent = '\u00A0';
     });
 });
