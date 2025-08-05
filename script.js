@@ -6,13 +6,14 @@ const period = document.querySelector('#period');
 const clear = document.querySelector('#clear');
 const display = document.querySelector('#display');
 const back = document.querySelector('#back');
+const period = document.querySelector('#period');
 
 let currentNumber = undefined;
 let secondNumber = undefined;
 let currentOperator = '';
-
 let displayNumber = '';
 let wasOperator = false;
+let hasPeriod = false;
 
 const add = function(a, b) {
 	return a + b;
@@ -30,12 +31,6 @@ const divide = function(a, b) {
     return a / b;
 };
 
-
-// IF WE PRESS AN OPERATOR WHAT NEEDS TO HAPPEN:
-// IF There is no current number, save the number and the operator, otherwise do nothing.
-// IF there is a current number, perform the previous calculation and save the new operator
-// WHEN to NOT allow operator operations: When there is no first number / when the previous button was also an operator
-
 function operate(operator) {
     // If the previous button was also an operator, store the new one and keep going
     if (wasOperator) {
@@ -47,7 +42,7 @@ function operate(operator) {
     } else if (currentNumber === undefined) {
         // Don't do this if the user has not entered ANY numbers
         if (displayNumber !== '') {
-            currentNumber = parseInt(displayNumber);
+            currentNumber = Number(displayNumber);
             currentOperator = operator;
             wasOperator = true;
         }
@@ -63,7 +58,7 @@ function operate(operator) {
             // Initialize result
             let result;
             // Get the second number from the display number
-            secondNumber = parseInt(displayNumber);
+            secondNumber = Number(displayNumber);
             switch(currentOperator) {
                 case '÷':
                     result = divide(currentNumber, secondNumber);
@@ -90,7 +85,6 @@ function operate(operator) {
     }
 }
 
-
 function typeNumber(number) {
     // If the last input was an operator, reset the display number first
     if (wasOperator) {
@@ -99,28 +93,22 @@ function typeNumber(number) {
     }
     // Add the string of the new number to the display number and update
     displayNumber += number;
-    updateDisplay(parseInt(displayNumber))
+    updateDisplay(Number(displayNumber))
 }
-
-// When typing a number: 
-// if previous operation was operator: start over
-// else: add to number
-
-// When to update currentNumber: On press of operator
 
 function updateDisplay(number) {
     //https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/toLocaleString
-    display.textContent = number.toLocaleString();
-    // This function needs to show the correct numbers etc to the display 
-    // What this function needs to do:
-    // When a user enters a number: 
-        // If the display is clear, or the user has just used an operator, just show the number
-        // Else, add the number to the already displayed number
-        // Add comma after every third number
-    // When the user enters an operator:
-        // If the user is entering a second number (i.e. another number had been entered before, followed by an operator, perform that calculation first and show the result)   
+    display.textContent = Number(number.toFixed(2)).toLocaleString();
+}
 
-    // 
+function backspace() {
+    // If the display number is not empty
+    if (displayNumber !== '') {
+        // Slice off the last number 
+        displayNumber = displayNumber.slice(0, -1);
+        // If the display number is now empty, show a space, otherwise updateDisplay
+        displayNumber !== '' ? updateDisplay(Number(displayNumber)) : display.textContent = '\u00A0';
+    }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -146,6 +134,9 @@ document.addEventListener('DOMContentLoaded', () => {
     period.addEventListener('click', () =>{
         console.log('.');
     });
+    back.addEventListener('click', () => {
+        backspace();
+    })
     clear.addEventListener('click', () =>{
         currentNumber = undefined;
         displayNumber = '';
