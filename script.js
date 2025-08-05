@@ -6,16 +6,32 @@ const period = document.querySelector('#period');
 const clear = document.querySelector('#clear');
 
 let currentNumber = 0;
-let secondNumber = 0;
+let displayNumber = "";
 let currentOperator = "";
+let wasOperator = false;
 
 function operate() {
     // If the user sends an operator:
     // If there is no first number, store first number
-    // Else store second number
+    // else perform operation 
 }
 
+function typeNumber(number) {
+    if (wasOperator) {
+        displayNumber = "";
+    }
+    displayNumber += number;
+    updateDisplay()
+}
+
+// When typing a number: 
+// if previous operation was operator: start over
+// else: add to number
+
+// When to update currentNumber: On press of operator
+
 function updateDisplay() {
+    
     // This function needs to show the correct numbers etc to the display 
     // What this function needs to do:
     // When a user enters a number: 
