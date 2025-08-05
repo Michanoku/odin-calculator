@@ -5,6 +5,7 @@ body {
 .title {
     font-size: 50px;
     color: #2D2D2A;
+    margin-bottom: 50px;
 }
 
 .key { 
@@ -15,6 +16,7 @@ body {
     color: #2D2D2A;
     margin: 10px;
     cursor: pointer;
+    font-size: 40px;
 }
 
 .operator {
@@ -25,22 +27,44 @@ body {
     background-color: #D1D5DE;
 }
 
+.clear {
+    background-color: #EA3449;
+}
+
+.equals {
+    width: 210px;
+}
+
 .clicked {
     scale: 0.95;
+}
+
+#container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
 }
 
 #calculator {
     background-color: #3F5E5A;
     border: 5px solid #2D2D2A;
+    border-radius: 10px;
     width: 550px;
 }
 
 #button-container {
     display: flex;
+    justify-content: center;
     flex-wrap: wrap;
 }
 
 #display {
+    font-family: 'Orbitron', sans-serif;
     color: #20FC8F;
+    text-align: right;
     background-color: #353831;
+    margin: 10px;
+    padding: 5px 10px;
+    font-size: 50px;
+    border-radius: 5px;
 }
