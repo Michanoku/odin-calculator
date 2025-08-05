@@ -7,11 +7,39 @@ const clear = document.querySelector('#clear');
 const display = document.querySelector('#display');
 
 let currentNumber = 0;
-let displayNumber = "";
-let currentOperator = "";
+let displayNumber = '';
+let currentOperator = '';
 let wasOperator = false;
 
-function operate() {
+function operate(operator) {
+    if (currentOperator !== '') {
+        // If division and display number is 0, scold
+        if (currentOperator === '÷' && displayNumber === '0') {
+            display.textContent = 'I\'m calling the cops.';
+            currentNumber = 0;
+            currentOperator = '';
+            wasOperator = true;
+        } else {
+            switch(currentOperator) {
+                case '÷':
+                    break;
+                case '×':
+                    break;
+                case '+':
+                    break;
+                case '-':
+                    break;
+            } 
+            if (operator !== '=') {
+                currentOperator = operator;
+            }
+        }
+    } else {
+        // Save current number
+        currentNumber = parseInt(displayNumber);
+        currentOperator = operator;
+        wasOperator = true;
+    }
     // If the user sends an operator:
     // If there is no first number, store first number
     // else perform operation 
@@ -20,7 +48,8 @@ function operate() {
 function typeNumber(number) {
     // If the last input was an operator, reset the display number first
     if (wasOperator) {
-        displayNumber = "";
+        displayNumber = '';
+        wasOperator = false;
     }
     // Add the string of the new number to the display number and update
     displayNumber += number;
@@ -73,8 +102,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     clear.addEventListener('click', () =>{
         currentNumber = 0;
-        displayNumber = "0";
-        currentOperator = "";
+        displayNumber = '0';
+        currentOperator = '';
         wasOperator = false;
         updateDisplay(0);
     });
